@@ -1,21 +1,21 @@
 import { useState } from 'react';
 
 function Servis() {
-  // 1. LİSTELEME State'i (Araç, İşlem, Fiyat ve Tarih eklendi)
+  
   const [islemler, setIslemler] = useState([
     { id: 1, arac: '34 XYZ 56 - Honda Civic', islem: 'Fren Balatası Değişimi', fiyat: 1500, tarih: '2026-03-18', durum: 'Bekliyor' },
     { id: 2, arac: '06 ABC 12 - VW Golf', islem: 'Periyodik Bakım', fiyat: 3500, tarih: '2026-03-16', durum: 'Tamamlandı' }
   ]);
   
-  // Form inputları için state'ler
+  
   const [yeniArac, setYeniArac] = useState('');
   const [yeniIslem, setYeniIslem] = useState('');
   const [yeniFiyat, setYeniFiyat] = useState('');
   const [yeniTarih, setYeniTarih] = useState('');
 
-  // 2. EKLEME İşlemi
+  
   const islemEkle = () => {
-    // Kutulardan biri bile boşsa ekleme yapmasın
+    
     if (!yeniArac || !yeniIslem || !yeniFiyat || !yeniTarih) return alert("Lütfen tüm alanları doldurun!");
     
     const yeni = { 
@@ -28,7 +28,7 @@ function Servis() {
     };
     setIslemler([...islemler, yeni]);
     
-    // İşlem bitince kutuları temizle
+    
     setYeniArac(''); setYeniIslem(''); setYeniFiyat(''); setYeniTarih('');
   };
 
@@ -48,7 +48,7 @@ function Servis() {
     setIslemler(guncelIslemler);
   };
 
-  // --- İSTATİSTİKLER ---
+  
   const toplamCiro = islemler.reduce((toplam, i) => toplam + i.fiyat, 0);
   const bekleyenSayisi = islemler.filter(i => i.durum === 'Bekliyor').length;
 
